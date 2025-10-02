@@ -1,0 +1,334 @@
+/*
+ * CORE WEB DESIGN ASSESSMENT TEST 3
+ * Constraints: Use Flexbox only (display: flex) [cite: 2, 26]
+ * Constraints: Use External CSS only [cite: 27]
+ * Constraints: Background image blur using CSS only [cite: 25]
+ * Constraints: Use Font Awesome [cite: 24]
+ */
+
+/* --- GENERAL STYLES AND RESETS --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif; /* Example font */
+    line-height: 1.6;
+}
+
+body {
+    background-color: #f8f8f8;
+}
+
+/* Helper classes for Flexbox [cite: 2] */
+.flex-row {
+    display: flex;
+    flex-direction: row;
+}
+
+.flex-col {
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- MAIN LAYOUT STRUCTURE --- */
+.main-container {
+    display: flex; /* Main layout uses flex to put sidebar next to content */
+    min-height: 100vh;
+}
+
+/* --- LEFT SIDEBAR (Fixed Width) --- */
+.sidebar-left {
+    /* BUSINESS LOGIC: Fixed width for the sidebar */
+    width: 280px;
+    background-color: #333333; /* Dark background color */
+    color: white;
+    padding: 40px 20px;
+    /* Uses flex-col to stack logo, nav, and social icons */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: sticky; /* Keeps it in place if content overflows */
+    top: 0;
+    height: 100vh;
+}
+
+.logo {
+    margin-bottom: 60px;
+    text-align: center;
+}
+
+.logo-dream {
+    display: block;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.logo-pulse {
+    display: block;
+    font-size: 24px;
+    font-weight: normal;
+    color: #00bfff; /* Light blue color */
+}
+
+.main-nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: auto; /* Pushes social icons to the bottom */
+}
+
+.main-nav a {
+    color: #cccccc;
+    text-decoration: none;
+    padding: 15px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border-top: 1px solid #444444;
+    transition: background-color 0.3s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    background-color: #444444;
+    color: white;
+}
+
+.social-icons {
+    /* BUSINESS LOGIC: Use flex for horizontal social icons */
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 18px;
+}
+
+.footer-info {
+    font-size: 12px;
+    color: #999999;
+    text-align: center;
+}
+
+
+/* --- RIGHT CONTENT (Flexible Width) --- */
+.content-right {
+    flex-grow: 1; /* BUSINESS LOGIC: Content takes up all remaining space */
+    padding-bottom: 40px;
+}
+
+/* --- HERO SECTION (Background Image and Blur) --- */
+.hero-section {
+    /* BUSINESS LOGIC: Set the background image */
+    background-image: url('images/hero-bg.jpg'); /* NOTE: Replace with your image path */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 60vh; /* Example height */
+    /* Use flex for centering the overlay if needed, or just position relative */
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Aligns content to the left */
+}
+
+.hero-overlay {
+    /* BUSINESS LOGIC: This div holds the content AND applies the CSS blur [cite: 25] */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Apply a slight blur to the background image through the backdrop-filter */
+    backdrop-filter: blur(5px);
+    /* Add a semi-transparent overlay to enhance text readability */
+    background-color: rgba(0, 0, 0, 0.2);
+    /* Use flex to position the intro-box */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.intro-box {
+    /* BUSINESS LOGIC: Box is 30% left of the container */
+    margin-left: 15%; /* Roughly 30% left margin */
+    width: 350px; /* Fixed width for the text box */
+    padding: 30px;
+    background-color: rgba(224, 255, 255, 0.8); /* Light blue background for the box */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+.intro-heading {
+    /* BUSINESS LOGIC: 20px spacing from the top of the box */
+    margin-top: 20px;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.intro-text {
+    font-size: 16px;
+}
+
+/* --- INFO SECTION (About Us & Company Profile) --- */
+.info-section {
+    padding: 60px;
+    gap: 40px; /* Space between the two cards */
+    background-color: white;
+}
+
+.info-card {
+    flex: 1; /* BUSINESS LOGIC: Each card takes equal space */
+    padding: 40px;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    align-items: flex-start;
+    gap: 15px;
+    text-align: left;
+}
+
+.info-icon {
+    font-size: 32px;
+    color: #00bfff; /* Light blue color */
+    margin-bottom: 10px;
+}
+
+.info-card h3 {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.info-card p {
+    color: #666;
+}
+
+/* --- OUR WORK SECTION --- */
+.our-work-section {
+    padding: 60px;
+}
+
+.our-work-section h2, .clients-section h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.work-gallery {
+    /* BUSINESS LOGIC: Flex for the image gallery */
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.work-item {
+    /* BUSINESS LOGIC: Each item takes equal space (1/4th) */
+    flex: 1;
+    height: 250px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* --- OUR CLIENTS SECTION --- */
+.clients-section {
+    padding: 60px;
+    background-color: white;
+}
+
+.clients-section p {
+    max-width: 800px;
+    margin-bottom: 30px;
+    color: #666;
+}
+
+.client-logos-group {
+    flex-direction: column; /* Stacks the two rows of logos */
+    gap: 20px;
+}
+
+.logo-row {
+    justify-content: space-between;
+}
+
+.client-logo {
+    /* BUSINESS LOGIC: Ensures logos take up equal, manageable space */
+    width: 20%;
+    height: auto;
+    max-width: 150px; /* Limit max size */
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.client-logo:hover {
+    opacity: 1;
+}
+
+/* --- FOOTER / TALK TO US SECTION --- */
+.footer-section {
+    padding: 60px;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.talk-to-us-card {
+    flex: 2; /* Takes up more space for the form */
+    background-color: white;
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid #eeeeee;
+}
+
+.talk-heading {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    width: 100%;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.contact-form button {
+    background-color: #00bfff; /* Light blue button */
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.contact-form button:hover {
+    background-color: #0099cc;
+}
+
+.footer-links-placeholder {
+    flex: 1; /* Takes remaining space */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 50px; /* Align roughly with the top of the form */
+    color: #666;
+    font-weight: bold;
+}
